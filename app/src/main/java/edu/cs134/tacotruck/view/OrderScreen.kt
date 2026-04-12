@@ -24,12 +24,15 @@ fun OrderScreen(
         Text("🧾 Current Order", style = MaterialTheme.typography.headlineMedium)
 
         order.forEach {
-            Text("${it.name} - $${it.price}")
+            Text("${it.name} - $${String.format("%.2f", it.price)}")
         }
 
-        Text("Total: $${viewModel.getTotal()}")
+        Text("Total: $${String.format("%.2f", viewModel.getTotal())}")
 
         Spacer(modifier = Modifier.height(20.dp))
+
+        val message = viewModel.getAlert()
+        Text(message)
 
         Button(onClick = { viewModel.clearOrder() }) {
             Text("Clear Order")
